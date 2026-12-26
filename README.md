@@ -1,129 +1,35 @@
-# Riverside Malls Smart Trolley Business Case
+# Smart trolley pilot: pricing and break-even
 
-## Overview
+At **£200 per trolley per month**, a fleet of 25 generates **£1,000 monthly operating profit** under the assumptions in this case. This is the lowest of the three required prices that covers costs. Riverside Malls would need at least **19 paying trolleys** at that price.
 
-This project evaluates whether Riverside Malls should launch a paid pilot of 25 smart trolleys and determines a suitable monthly price.
+[Download the presentation](recommendation.pptx) · [Read the case](case-framing.md) · [Inspect the model](unit_economics.py)
 
-The analysis recommends launching the pilot at **£200 per trolley per month**. This price produces a positive monthly profit while remaining the lowest of the required price options.
+![Monthly operating profit at four monthly prices for a fixed fleet of 25](profit_vs_price.png)
 
-## Recommendation
+## How the price changes the result
 
-Riverside Malls should launch a **25-trolley paid pilot at £200 per trolley per month**.
+The model assumes £3,000 in fixed monthly costs and £40 in variable costs per active trolley. The £150 comparison tests a lower price against the three required options.
 
-At this price:
+| Monthly price per trolley | Monthly profit at 25 | Minimum paying trolleys to break even |
+| ---: | ---: | ---: |
+| £150 | −£250 | 28 |
+| £200 | £1,000 | 19 |
+| £250 | £2,250 | 15 |
+| £300 | £3,500 | 12 |
 
-- Monthly revenue: **£5,000**
-- Monthly variable costs: **£1,000**
-- Monthly fixed costs: **£3,000**
-- Monthly profit: **£1,000**
-- Break-even point: **18.8 trolleys**
+At £200 each trolley contributes £160 towards fixed costs. Dividing £3,000 by £160 gives 18.75, so 18 paying trolleys leave a £120 loss and 19 produce a £40 profit.
 
-## Steps Completed
+## What the pilot should test
 
-### Step 1 — Case Framing
+The model assumes all 25 units are paid for at each price. It does not measure willingness to pay. A higher price earns more at fixed volume, but the result changes if fewer customers sign up. The pilot should track paid usage and actual support costs before expansion.
 
-The business case was structured using:
-
-- Situation
-- Complication
-- Key question
-- Initial hypothesis
-- Decision criteria
-
-The main question was whether Riverside Malls should launch the pilot and what monthly price it should charge.
-
-### Step 2 — Unit Economics
-
-A Python model was created to test four prices:
-
-| Monthly price | Monthly profit | Break-even trolleys |
-|---:|---:|---:|
-| £150 | -£250 | 27.3 |
-| £200 | £1,000 | 18.8 |
-| £250 | £2,250 | 14.3 |
-| £300 | £3,500 | 11.5 |
-
-The model also generates a profit-versus-price chart.
-
-### Step 3 — Results and Recommendation
-
-The results showed that £150 is not viable because the pilot would lose money and require more than 25 trolleys to break even.
-
-Although £250 and £300 generate more profit, customer willingness to pay has not yet been tested. Therefore, £200 is the safest starting price.
-
-### Step 4 — Product One-Pager
-
-The product one-pager defines:
-
-- Target users
-- Customer problem
-- Core job to be done
-- Minimum viable product
-- Features deliberately excluded
-- Revenue model
-- Pilot success measures
-- Main risks and mitigations
-
-The MVP focuses on essential shopping and trolley-management features without adding expensive extras before demand has been proven.
-
-### Step 5 — Consulting Presentation
-
-A six-slide consulting presentation was created covering:
-
-1. Situation and key question
-2. Recommendation
-3. Unit economics and pricing results
-4. Product and MVP scope
-5. Risks and next steps
-6. Final decision
-
-## Project Structure
-
-```text
-Smart-Trolley-Business-Case/
-├── case-framing.md
-├── unit_economics.py
-├── profit_vs_price.png
-├── model-results.md
-├── product-one-pager.md
-├── recommendation.pptx
-└── README.md
-```
-
-## Running the Model
-
-Install Matplotlib:
+## Run the model
 
 ```bash
 python3 -m pip install matplotlib
-```
-
-Run the unit-economics model:
-
-```bash
 python3 unit_economics.py
 ```
 
-The program prints the profit and break-even results and creates:
+The script prints the four scenarios and saves `profit_vs_price.png` in the working directory.
 
-```text
-profit_vs_price.png
-```
-
-## Key Risks
-
-The main risks are:
-
-- Low shopper adoption
-- Operator resistance to the price
-- Higher-than-expected support costs
-- Battery or software reliability problems
-- Security and privacy concerns
-
-The pilot should measure usage, customer satisfaction, faults, support costs and operator willingness to continue paying.
-
-## Conclusion
-
-The financial model supports launching the 25-trolley pilot at **£200 per trolley per month**.
-
-This price generates a monthly profit of **£1,000** and provides a break-even cushion of approximately six trolleys. Riverside Malls should use the pilot to collect evidence before increasing the price or expanding the service.
+[Model results](model-results.md) · [Product brief](product-one-pager.md)
